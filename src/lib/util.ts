@@ -5,3 +5,15 @@ export function getHMSFromTime(time: number): [number, number, number] {
         time % 60 // seconds
     ]
 }
+
+export async function fetchJsonOrStatus(url: string, token?: string) {
+    const p = token ? fetch(url, {
+        headers: [
+            ["Authorization", `Bearer ${token}`]
+        ]
+    }) : fetch(url);
+    return p.then(res => {
+        if (res.ok) return res.json();
+        return res.status;
+    });
+}
