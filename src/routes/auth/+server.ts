@@ -1,4 +1,4 @@
-import { API_OAUTH_TOKEN_URL } from '$env/static/private';
+import { API_OAUTH_REDIRECT_URL, API_OAUTH_TOKEN_URL, API_UID } from '$env/static/private';
 import { redirect } from '@sveltejs/kit';
 
 export interface TokenResponse {
@@ -16,7 +16,17 @@ export async function GET({ url, cookies }) {
         return new Response(error, { status: 500 });
     }
 
-    const response = await fetch(API_OAUTH_TOKEN_URL, { method: "POST" });
+    
+
+    const response = await fetch(API_OAUTH_TOKEN_URL, {
+        method: "POST",
+        body: new URLSearchParams({
+            client_id: API_UID,
+            code,
+            redirect_uri: API_OAUTH_REDIRECT_URL,
+            grant_type: "authorization_code"
+        })
+    });
     if (response.status !== 200) return response;
     
     const body: TokenResponse = await response.json();
