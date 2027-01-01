@@ -1,5 +1,7 @@
 <script>
     import favicon from '$lib/assets/htcicon.png';
+
+    let loggedIn = false;
 </script>
 
 <nav>
@@ -7,6 +9,9 @@
     <a href="/">Home</a>
     <a href="/active">Active Users</a>
     <a href="/leaderboard">Leaderboard</a>
+    {#if loggedIn}
+        <a href="/logout">Log out</a>
+    {/if}
 </nav>
 
 <style>
