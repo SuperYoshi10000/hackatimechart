@@ -1,7 +1,7 @@
 <script>
     import favicon from '$lib/assets/htcicon.png';
 
-    let loggedIn = false;
+    let { loggedIn = false } = $props();
 </script>
 
 <nav>

@@ -2,14 +2,15 @@
 	import favicon from '$lib/assets/htcicon.png';
   	import Navbar from '$lib/components/Navbar.svelte';
 
-	let { children } = $props();
+	let { children, data } = $props();
+	let { token } = $derived(data);
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<Navbar />
+<Navbar loggedIn={token !== undefined} />
 {@render children()}
 
 <style>
